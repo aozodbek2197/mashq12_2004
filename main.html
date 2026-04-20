@@ -1,0 +1,34 @@
+<label>Shahar tanlang:</label>
+<input list="cities" id="cityInput" placeholder="Qidirish...">
+<datalist id="cities">
+    <option value="Toshkent">
+    <option value="Samarqand">
+    <option value="Buxoro">
+    <option value="Andijon">
+</datalist>
+<!-- 2-mashq -->
+<div id="dropzone" style="border:3px dashed #aaa; padding:60px; text-align:center; margin:20px;">
+    Rasmni shu yerga torting yoki <input type="file" id="fileInput" accept="image/*">
+</div>
+<img id="preview" style="max-width:400px; display:none;">
+
+<script>
+const dropzone = document.getElementById('dropzone');
+const preview = document.getElementById('preview');
+const fileInput = document.getElementById('fileInput');
+
+dropzone.ondragover = e => { e.preventDefault(); dropzone.style.borderColor = '#00f'; };
+dropzone.ondrop = e => {
+    e.preventDefault();
+    handleFile(e.dataTransfer.files[0]);
+};
+fileInput.onchange = e => handleFile(e.target.files[0]);
+
+function handleFile(file) {
+    if (file && file.type.startsWith('image/')) {
+        const reader = new FileReader();
+        reader.onload = ev => { preview.src = ev.target.result; preview.style.display = 'block'; };
+        reader.readAsDataURL(file);
+    }
+}
+</script>
